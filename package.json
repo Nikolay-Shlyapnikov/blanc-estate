@@ -1,0 +1,26 @@
+{
+  "name": "blanc-estate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node build.js && node check.js",
+    "build": "node build.js",
+    "start": "node build.js && python -m http.server 4173 -d dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nikolay-Shlyapnikov/blanc-estate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Nikolay-Shlyapnikov/blanc-estate/issues"
+  },
+  "homepage": "https://github.com/Nikolay-Shlyapnikov/blanc-estate#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
