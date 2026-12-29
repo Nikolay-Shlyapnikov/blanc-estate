@@ -1,0 +1,102 @@
+body{--pad:4vw;--ink:#252422}
+header,.home header{position:relative;inset:auto;height:92px;color:inherit}
+header .cta{height:48px;margin-left:2vw;gap:12px;padding:0 18px;font-size:14px}
+header .logo{margin-right:auto}
+#menu{display:none}
+nav{gap:2vw;font-size:14px}
+small,.cinema a{font:12px/1.5 Arial;letter-spacing:.13em;text-transform:uppercase}
+#about{gap:4vw;grid-template-columns:40% 1fr;background:#ebe8e2}
+#about h2{margin-top:24px}
+details{border-top:1px solid #8888}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-size:22px}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details p{font-size:17px}
+details+.cta{margin-top:28px}
+.panorama.home header{position:absolute;inset:0 0 auto;color:white;border:0}
+.panorama .logo{display:flex;align-items:center;font:23px Georgia;letter-spacing:.18em}
+.panorama .logo span{margin:0;font:inherit;letter-spacing:inherit}
+.panorama .cta{border-radius:4px}
+.panorama.home header .cta,.atlas.home header .cta,.map .cta{background:#fffaf0;color:#292724}
+.cinema{position:relative;height:100svh;min-height:570px;display:flex;align-items:end;justify-content:space-between;color:white;padding:0 var(--pad) 6vh;isolation:isolate}
+.cinema img,.cinema:before,.frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cinema img{z-index:-2}
+.cinema:before{content:'';background:linear-gradient(#130f0ad9,transparent 27%,transparent 42%,#100d09dc);z-index:-1}
+.cinema h1{font-size:7vw;line-height:.98;margin:24px 0 0;letter-spacing:-.06em}
+.cinema a,.frames span{display:flex;align-items:center;gap:19px}
+.cinema a svg,.region svg{border:1px solid;border-radius:50%;width:58px;height:58px;padding:15px;transform:rotate(90deg)}
+.cinema .cta{display:none}
+.panorama .grid img{aspect-ratio:4/5}
+.atelier{--ink:#472e23;background:#f6f1e8}
+.atelier :is(h1,h2,h3,.grid div),.region{font-family:'Times New Roman',serif;letter-spacing:-.04em}
+.atelier.home header{border-color:#49281933}
+.salon{text-align:center;padding:5vh var(--pad) 0}
+.salon small,.salon em{color:#995538}
+.salon h1{font-size:min(7.5vw,11vh);line-height:.92;margin:3vh 0 4vh}
+.triptych{display:grid;grid-template-columns:1fr 35% 1fr;gap:7vw;text-align:left;align-items:center}
+.triptych img{width:100%;height:54vh;min-height:380px;object-fit:cover;border-radius:50vw 50vw 0 0}
+.triptych p{font-size:17px}
+.triptych a{display:block;font:2vw Georgia;padding:20px 0;border-bottom:1px solid #49281955}
+.triptych a:after{content:'↗';float:right;font:20px Arial}
+.atelier #about{background:#e8dfd1}
+.atelier .grid img{border-radius:45% 45% 0 0;aspect-ratio:1}
+.atlas{--ink:#421d25;background:#f6f2eb}
+.atlas.home header{background:var(--ink);color:#fff7e7;margin:0;padding:0 var(--pad)}
+.atlas .cta{border-radius:0}
+.map{background:var(--ink);color:#fff7e7;display:grid;grid-template-columns:47% 53%;min-height:calc(100svh - 92px)}
+.map>div:first-child{padding:5vw var(--pad);align-self:center}
+.map h1{font-size:2.4vw;margin:22px 0 3vw}
+.region{display:flex;align-items:center;gap:2vw;width:100%;font-size:5.1vw;padding:1.6vw 0;border-top:1px solid #fff4;color:#fff9}
+.region:is(:hover,[aria-pressed=true]){color:#fff7e7}
+.region svg{margin-left:auto;transform:none;width:3vw;height:3vw;padding:.55vw;opacity:0}
+.region[aria-pressed=true] svg{opacity:1}
+.frames{position:relative}
+.frames span{position:absolute;bottom:32px;right:32px;padding:16px 24px;background:#fffcf2;color:var(--ink)}
+.frames svg{transform:rotate(-45deg)}
+.map .cta{margin-top:3vw}
+.atlas #about{background:#e8dcd5}
+@media(max-width:1180px){
+nav{display:none}
+#menu{display:grid}
+.triptych{gap:3vw}
+}
+@media(max-width:950px){
+#about{grid-template-columns:1fr}
+.triptych .cta{gap:4px;font-size:14px;padding:0 12px}
+.cinema a{font-size:0;gap:0}
+.map{grid-template-columns:1fr;min-height:auto}
+.frames{height:55svh}
+.region{font-size:7vw}
+.region svg{width:35px;height:35px;padding:7px}
+.map h1{font-size:26px}
+}
+@media(max-width:760px){
+header,.home header{height:74px}
+header .cta{display:none}
+.panorama .logo{font-size:15px;letter-spacing:.08em}
+.open nav{top:73px;right:0}
+.cinema{flex-direction:column;justify-content:end;align-items:start;gap:28px}
+.cinema h1{font-size:9.1vw;line-height:1.05}
+.cinema aside{display:flex;width:100%;justify-content:space-between;align-items:center}
+.cinema .cta{display:flex;background:#fffaf0;color:#292724;gap:10px;font-size:14px;padding:0 16px}
+.cinema a svg{width:44px;height:44px;padding:10px}
+small{font-size:10px}
+.salon h1{font-size:11.4vw}
+.triptych{display:flex;flex-direction:column;gap:28px}
+.triptych img{order:-1;width:84%;height:42svh;min-height:260px}
+.triptych div{width:100%}
+.triptych a{font-size:28px}
+.triptych .cta{padding:0 22px;gap:24px}
+.salon{padding-bottom:40px}
+.map>div:first-child{padding-block:32px}
+.region{font-size:10vw;padding:12px 0;gap:16px}
+.map .cta{margin-top:24px}
+.frames{height:42svh}
+.frames span{bottom:15px;right:15px}
+summary{font-size:18px}
+}
+@media(max-width:420px){.panorama header>a[href^=tel]{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.frames img,.cinema div,.triptych img{animation:appear .65s ease-out}
+@keyframes appear{from{opacity:.3}to{opacity:1}}
+}

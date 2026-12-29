@@ -7,6 +7,15 @@ header.onclick=e=>{
 }
 const dialog=document.querySelector('dialog')
 const form=dialog.querySelector('form')
+const regions=document.querySelectorAll('.region')
+const frames=document.querySelectorAll('.frames a')
+regions.forEach((region,index)=>region.onclick=()=>{
+ regions.forEach((item,i)=>{
+  item.setAttribute('aria-pressed',i===index)
+  frames[i].hidden=i!==index
+ })
+ form.elements.city.selectedIndex=index
+})
 document.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>dialog.showModal())
 dialog.querySelector('.close').onclick=()=>dialog.close()
 form.onsubmit=e=>{

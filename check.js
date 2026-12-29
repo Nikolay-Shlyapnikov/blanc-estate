@@ -16,6 +16,18 @@ async function run(){
  const base='http://127.0.0.1:'+server.address().port
  for(const width of [1440,1024,768,390,320]){
  await page.setViewportSize({width,height:850})
+ for(const theme of ['panorama','atelier','atlas']){
+  await page.goto(base+'/'+theme+'/')
+  await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finish())))
+  await page.screenshot({path:'previews/'+theme+width+'.jpg'})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth),theme+width).toBe(width)
+  if(theme==='atlas')await page.locator('.region').nth(1).click()
+  await page.locator('#about button').click()
+  if(theme==='atlas')await expect(page.locator('[name=city]')).toHaveValue('Подмосковье')
+  await page.keyboard.press('Escape')
+  await page.locator('main h2 a').click()
+  await expect(page).toHaveURL(base+'/'+theme+'/blog/')
+ }
  for(const [,path] of fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/ru(\/[^<]*)<\/loc>/g)){
  await page.goto(base+path)
  await expect(page.locator('h1')).toHaveCount(1)

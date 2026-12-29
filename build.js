@@ -15,23 +15,33 @@ function page(path,title,description,content,place=places[0]){
  urls.push(url)
  const article=path.includes(place.post)
  const photo=root+'/assets/'+(article?place.cover:place.image)
- fs.mkdirSync('dist'+path,{recursive:true})
- fs.writeFileSync('dist'+path+'index.html',`<!doctype html><html lang="ru"><head>
+ for(const theme of ['', 'panorama','atelier','atlas']){
+ const dir='dist'+(theme?'/'+theme:'')+path
+ fs.mkdirSync(dir,{recursive:true})
+ const home=path==='/'
+ const view=theme && home?require('./variants')({theme,places,arrow,button,cards}):content
+ fs.writeFileSync(dir+'index.html',`<!doctype html><html lang="ru"><head>
+ ${theme?'<meta name="robots" content="noindex"><link rel="preload" as="style" href="/assets/variants.css">':''}
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Blanc Estate</title><meta name="description" content="${description}">
 <link rel="canonical" href="${url}"><meta property="og:image" content="${photo}"><meta property="og:title" content="${title}"><meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...article?{'@type':'Article',headline:title,image:photo,author:{'@type':'Organization',name:'Blanc Estate'}}:{'@type':'RealEstateAgent',name:'Blanc Estate',telephone:'+971506910860'},url})}</script>
-</head><body class="${path==='/'?'home':''}">
-<header>${logo}<nav>${nav}</nav>${phone}<button id="menu" aria-label="Меню" aria-expanded="false"></button></header>
-<main>${content}</main>
+${theme?'<link rel="stylesheet" href="/assets/variants.css">':''}
+</head><body class="${home?'home':''} ${theme}">
+<header>${logo}<nav>${nav}</nav>${phone}${theme?button:''}<button id="menu" aria-label="Меню" aria-expanded="false"></button></header>
+<main>${view}</main>
 <footer id="contacts">${logo}${phone}<a href="mailto:blancestate@gmail.com">blancestate@gmail.com</a><a href="https://t.me/Agent_Ed">Telegram ↗</a>${button}</footer>
 <dialog><button class="close" aria-label="Закрыть">×</button><h2>Подбор недвижимости</h2>
 <form><label>Направление<select name="city">${places.map(p=>`<option ${p===place?'selected':''}>${p.city}</option>`).join('')}</select></label>
 <label>Тип объекта<select name="type"><option>Квартира</option><option>Дом или вилла</option><option>Пентхаус</option><option>Апартаменты</option><option>Таунхаус</option></select></label>
 <label>Ваши пожелания<textarea name="note" maxlength="500" placeholder="Бюджет, площадь, район"></textarea></label>
 <p>Откроется чат с брокером. Проверьте и отправьте сообщение в Telegram.</p>
-<button class="cta">Перейти в Telegram ${arrow}</button></form></dialog></body></html>`.replaceAll(/(href|src)="\//g, `$1="${prefix}/`))
+<button class="cta">Перейти в Telegram ${arrow}</button></form></dialog></body></html>`.replaceAll(/(href|src)="\//g, (match,key,index,html)=>{
+ const variant=theme && !html.startsWith('assets/',index+match.length)?'/'+theme:''
+ return `${key}="${prefix}${variant}/`
+ }))
+ }
 }
 page('/','Элитная недвижимость в Москве, Подмосковье и Дубае','Подбор квартир, пентхаусов и загородных домов в Москве, Московской области и Дубае с агентством Blanc Estate.',`
 <div class="hero">
