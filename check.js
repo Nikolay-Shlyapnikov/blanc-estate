@@ -18,13 +18,14 @@ async function run(){
  for(const width of [1440,1024,768,390,320]){
  await page.setViewportSize({width,height:850})
  await page.goto(base+'/designs/')
- await expect(page.locator('article')).toHaveCount(5)
+ await expect(page.locator('article')).toHaveCount(3)
+ await expect(page.locator('.grid .title')).toContainText(['Panorama','Classic'])
  await page.getByText('Телефон',{exact:true}).click()
  await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
  await page.locator('article button').last().click()
  await page.reload()
- await expect(page.locator('output')).toContainText('Atlas')
+ await expect(page.locator('output')).toContainText('Classic')
  await page.getByText('Компьютер',{exact:true}).click()
  await page.screenshot({path:'previews/gallery'+width+'.jpg'})
  for(const theme of ['panorama','atelier','atlas']){
