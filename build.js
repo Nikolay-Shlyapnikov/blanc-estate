@@ -4,6 +4,7 @@ const root=process.env.SITE_URL || 'https://blanc-estate.ru'
 const prefix=new URL(root).pathname.replace(/\/$/,'')
 const urls=[]
 fs.cpSync('assets','dist/assets',{recursive:true})
+fs.cpSync('gallery','dist/designs',{recursive:true})
 const arrow='<svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12h21m-8-8 8 8-8 8"/></svg>'
 const logo='<a class="logo" href="/">BLANC<span>ESTATE</span></a>'
 const nav='<a href="/#places">Недвижимость</a><a href="/#about">Об агентстве</a><a href="/blog/">Блог</a><a href="/#contacts">Контакты</a>'
